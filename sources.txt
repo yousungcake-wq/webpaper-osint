@@ -30,7 +30,7 @@ economy|WTO News|https://www.wto.org/library/rss/latest_news_e.xml
 economy|Yonhap EN|https://en.yna.co.kr/RSS/news.xml
 finance|FT Markets|https://www.ft.com/markets?format=rss
 finance|CNBC Finance|https://www.cnbc.com/id/10000664/device/rss/rss.html
-finance|MarketWatch|https://feeds.marketwatch.com/marketwatch/topstories/
+finance|MarketWatch|https://feeds.content.dowjones.io/public/rss/mw_topstories
 tech|TechCrunch|https://techcrunch.com/feed/
 tech|The Verge|https://www.theverge.com/rss/index.xml
 tech|Ars Technica|https://feeds.arstechnica.com/arstechnica/index
@@ -73,7 +73,7 @@ google|GN Levant|https://news.google.com/rss/search?q=Gaza%20OR%20Lebanon%20OR%2
 google|GN Horn|https://news.google.com/rss/search?q=Ethiopia%20OR%20Eritrea%20OR%20Somalia%20OR%20Tigray%20when:1d&hl=en-US&gl=US&ceid=US:en
 google|GN IranStrike|https://news.google.com/rss/search?q=Iran%20strike%20OR%20%22Iran%20nuclear%22%20when:1d&hl=en-US&gl=US&ceid=US:en
 google|GN AfricaWar|https://news.google.com/rss/search?q=Africa%20coup%20OR%20militants%20OR%20massacre%20when:1d&hl=en-US&gl=US&ceid=US:en
-google|GN SudanTrib|https://news.google.com/rss/search?q=site:sudantribune.com%20when:1d&hl=en-US&gl=US&ceid=US:en
+conflict|Radio Tamazuj|https://www.radiotamazuj.org/en/feed
 google|GN IranIntl|https://news.google.com/rss/search?q=site:iranintl.com%20when:1d&hl=en-US&gl=US&ceid=US:en
 economy|Mining.com|https://www.mining.com/feed/
 economy|Rigzone|https://www.rigzone.com/news/rss/rigzone_latest.aspx

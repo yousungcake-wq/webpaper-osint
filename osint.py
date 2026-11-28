@@ -551,7 +551,7 @@ AFRICA_FEEDS = {
     "Sahel Intelligence", "FTL Somalia", "Dawan Africa", "Voice of Nigeria",
     "GBC Ghana Online", "TechAfrica News", "Billionaires.Africa", "Africa.com",
     "ZamFoot", "GN Sudan", "GN Sahel", "GN Congo", "GN Horn", "GN AfricaWar",
-    "GN SudanTrib",
+    "Radio Tamazuj",     # 2026-11-29: 죽은 GN SudanTrib(구글 색인 2025-09 정지) 대체
 }
 
 # ── 사건 예산 (2026-11-12) ────────────────────────────────────────────
@@ -990,6 +990,11 @@ def related(con, title, exclude_url, main_feed=None, limit=2):
     return out
 
 
+META_ADMIT = re.compile(
+    r"(스니펫|세부\s*(내용|사항)은?\s*(확인|알)\s*수\s*없|"
+    r"(본문|내용|정보)을?\s*확인할\s*수\s*없|구체적인?\s*(내용|정보)가?\s*(없|부족))")
+
+
 def compose(c, con, cfg):
     """기사 1건(Cand) → 정리형 메시지 (해설 본문 + 접히는 출처 블록)."""
     title, descr, url, feed = c.title or "", c.descr or "", c.url or "", c.feed or ""
@@ -1014,6 +1019,12 @@ def compose(c, con, cfg):
     if len(re.split(r"(?<=[.!?])\s+", body)) < 2:
         return None
     if similar(body[:120], title) > 0.7:
+        return None
+    # 요약이 '내용을 모른다'고 고백하면 보도하지 않는다 (2026-11-29 표본 #3985).
+    # 본문이 얇은 기사에서 모델이 "스니펫에 수치가 없어 확인할 수 없어요"라고 썼고
+    # 그 문장이 그대로 채널에 나갔다 — 독자에게는 실패를 광고하는 글이다.
+    # 대신 llm 프롬프트가 이 경우 'NONE' 만 내고, 그건 위 길이 검사에서 걸린다.
+    if META_ADMIT.search(body):
         return None
 
     srcs = [(feed, url)] + related(con, title, url, feed)

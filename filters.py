@@ -49,7 +49,10 @@ OPINION_TITLE = re.compile(
 # 오피니언·에세이 (2026-11-12: "A Rothbardian Critique of US Intervention" 가 NEWS 로 통과했다)
 ESSAY = re.compile(
     r"(?i)(\bop-?ed\b|\bcommentary\b|\bcritique\b|\bessay\b|\bcolumn\b|"
-    r"\bviewpoint\b|\bperspective\b|\bthe big picture\b|\bpodcast\b|\btranscript\b)")
+    r"\bviewpoint\b|\bperspective\b|\bthe big picture\b|\bpodcast\b|\btranscript\b|"
+    # 2026-11-29 표본: "America keeps forgetting what the Holodomor taught us about
+    # Russia" — 1인칭 복수 + '역사가 우리에게 가르친 것'은 에세이다(비트 CONFLICT 로 통과했다).
+    r"\b(taught|teaches) us\b|\bkeeps? forgetting\b)")
 
 # 연예·왕실 — 국제 뉴스가 아니다 (2026-11-16 실측: Prince Harry·Pope 기사가 NEWS 로 통과)
 CELEB = re.compile(
@@ -68,7 +71,10 @@ NONNEWS = re.compile(
     r"(wins?|won|takes?)\b.{0,30}\b(awards?|prizes?|medals?)\b|"
     r"\b(oscars?|golden\ rooster|golden\ globe|film\ festival)\b|"
     r"^(my|our)\ (wife|husband|partner|family)\b|should\ (we|i|you)\b|"
-    r"\bpay\ off\b.{0,30}\bmortgage\b|here'?s\ how\ much|what\ to\ do\ if"
+    r"\bpay\ off\b.{0,30}\bmortgage\b|here'?s\ how\ much|what\ to\ do\ if|"
+    # 2026-11-29 표본: "The need for broad scope of data center policies" — 논설형
+    # 제목('~의 필요성')은 사건이 아니라 주장이다.
+    r"^the\ need\ for\b"
     r")")
 
 # 건강·의학·생물학 연구 보도 — 사용자 지시(2026-11-13): "과학 연구 기사 뺌".
@@ -180,7 +186,10 @@ SPORT_EXTRA = re.compile(r"(?i)("
     r"\bswim(ming|mer|s)?\b|\bathletics\b|\bmarathon\b|\bwrestl\w+|\bjudo\b|\btaekwondo\b|"
     r"\bbadminton\b|\bvolleyball\b|\bhandball\b|\brugby\b|\bhockey\b|\bbasketball\b|"
     r"\bhat-?trick\b|\bpenalty shootout\b|\bsemi-?finals?\b|\bquarter-?finals?\b|"
-    r"\bstraight win\b|\bwinning (run|streak)\b|\bunbeaten\b)")
+    r"\bstraight win\b|\bwinning (run|streak)\b|\bunbeaten\b|"
+    # 2026-11-29 표본: "NPFL 'exile' Shooting Stars to Owerri, recommend referees'
+    # delisting" 이 통과했다. 리그 약어(NPFL)와 팀 애칭은 위 어휘에 없었다.
+    r"\bnpfl\b)")
 
 # (2) 외교·행사 의례 — 사과·MOU·정상회의 '방안 모색'·의상·'협력 모색'.
 #     사건이 아니라 자리다. 👎 #1584 #1599 #1627 #2025 #2341 #1774.
@@ -195,6 +204,9 @@ CEREMONY = re.compile(r"(?i)("
     r"\b(drawing|draws|drew) praise\b|"
     r"\b(seeks?|seeking|explores?|mulls?)\b.{0,40}\b(cooperation|partnership|synerg\w+)\b|"
     r"\b(seek|seeks)\b.{0,35}\b(tackle|address|find|explore)\b.{0,30}\bchallenges?\b|"
+    # 2026-11-29 표본: "Somalia, Djibouti sign agreement to strengthen parliamentary
+    # cooperation" — 서명+의회 협력은 사건이 아니라 자리다(기존 패턴은 사회·문화만 봤다).
+    r"\b(parliamentary|legislative)\s+(cooperation|exchange|ties)\b|"
     r"\b(eye|eyes|eyeing|weigh\w*|mull\w*)\b.{0,30}\b(talks|visit|summit|deal|pact)\b)")
 
 # (3) 기업 임상·자금조달 디테일 — 사건이 아니라 파이프라인 진행 상황.

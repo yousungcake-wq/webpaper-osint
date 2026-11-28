@@ -87,7 +87,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy_try1.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       # ref: main 필수 — 기본값은 이벤트 시점의 SHA 라서 방금 커밋된 피드를 놓친다(실측 11:00).
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -100,5 +100,17 @@ jobs:
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: site
+      # 2026-11-29 점검: deploy-pages 가 업로드 **직후** "Found 0 artifact(s)" 로 죽는 회차가
+      # 7일 실행 1,900건 중 317건(16.7%)이었다. 아티팩트는 실제로 있다 — 실패한 run
+      # 46194432577 에 github-pages(314KB)가 그대로 남아 있었다. 즉 업로드 직후 목록 조회가
+      # 일관되지 않는 문제다. 20초 뒤에 한 번 더 시도하면 대부분 통과한다.
+      # (첫 시도가 성공하면 두 번째는 건너뛴다 — 배포는 멱등이다.)
+      - id: deploy_try1
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        continue-on-error: true
+      - name: 아티팩트 목록 일관성 대기
+        if: steps.deploy_try1.outcome == 'failure'
+        run: sleep 20
       - id: deployment
+        if: steps.deploy_try1.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
