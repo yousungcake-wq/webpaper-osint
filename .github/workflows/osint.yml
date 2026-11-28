@@ -106,11 +106,11 @@ jobs:
       # 일관되지 않는 문제다. 20초 뒤에 한 번 더 시도하면 대부분 통과한다.
       # (첫 시도가 성공하면 두 번째는 건너뛴다 — 배포는 멱등이다.)
       - id: deploy_try1
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         continue-on-error: true
       - name: 아티팩트 목록 일관성 대기
         if: steps.deploy_try1.outcome == 'failure'
         run: sleep 20
       - id: deployment
         if: steps.deploy_try1.outcome == 'failure'
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
