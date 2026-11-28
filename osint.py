@@ -1162,7 +1162,10 @@ def audit(con):
                 stale.append(f"{name} — {info}")
 
     lines = [f"<b>🗂 주간 OSINT 점검 · {kst(now)} KST</b>", ""]
-    lines.append(f"수집 {last7}건 / 보도 {last7p}건 (7일). 누적 {total}건·게시 {posted}건.")
+    # 2026-11-29: 이 숫자는 DB(=load_state 기억 창)에서 센다. 창이 7일보다 짧으면
+    # '7일'이라고 쓰지 않는다 — 3주째 '892건'이 실제 파일 1,073건과 어긋난 원인이다.
+    win = min(7, int(os.environ.get("KEEP_DAYS", "5")))
+    lines.append(f"수집 {last7}건 / 보도 {last7p}건 ({win}일 창). 누적 {total}건·게시 {posted}건.")
     lines.append(f"최근 수집 성공률: {sum(1 for r in runs if r[1])}/{len(runs)}회")
     lines.append("")
     lines.append("<b>소스 상태</b>")

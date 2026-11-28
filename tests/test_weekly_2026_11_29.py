@@ -40,12 +40,15 @@ blocked("Somalia, Djibouti sign agreement to strengthen parliamentary cooperatio
 blocked("America keeps forgetting what the Holodomor taught us about Russia",
         True, "#3988 에세이")
 blocked("The need for broad scope of data center policies", True, "#3983 논설")
+blocked("Russo-Ukrainian war, day 1738: Germany, EU, and Hungary move on Ukraine’s support",
+        True, "#3993 전쟁일지 라운드업")
 
 # ── 통과해야 한다: 오탐 방지 ─────────────────────────────────────────────
 blocked("US and China sign trade deal to cut tariffs", False, "실제 통상 뉴스")
 blocked("Parliamentary election results announced in Georgia", False, "실제 선거 뉴스")
 blocked("Data center demand surges in Virginia", False, "실제 산업 뉴스")
 blocked("Ministers sign accord on grain exports through the Black Sea", False, "실제 협정")
+blocked("Ukraine war: 3 killed in day of strikes", False, "실제 전황 뉴스")
 
 # ── 요약 자기고백 게이트 (#3985) ─────────────────────────────────────────
 CASES = [

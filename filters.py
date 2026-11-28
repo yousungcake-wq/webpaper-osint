@@ -29,7 +29,10 @@ ROUNDUP_TITLE = re.compile(
     r"\blive\s*[:\u2013-]|"                     # "Cop31 live: …" (2026-11-10 👎 #741)
     r"latest updates|markets? wrap|market wrap|closing bell|opening bell|"
     r"\broundup\b|\brecap\b|week in review|weekly wrap|top \d+ (stories|news|things)|"
-    r"morning digest|news digest|newsletter|first thing|the brief\b"
+    r"morning digest|news digest|newsletter|first thing|the brief\b|"
+    # 2026-11-29 표본 #3993: 'Russo-Ukrainian war, day 1738: …' — 하루 단위 전황
+    # 라운드업은 요약이 옛 사실(2024년 람슈타인 회의)을 섞는다. 1,075건 중 1건 적중.
+    r"\b(war|conflict|fighting|invasion|war in ukraine)\b.{0,25}\bday\s*\d{2,4}\b"
     r")")
 
 # 라운드업으로 보이는 URL 조각

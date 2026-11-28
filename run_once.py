@@ -34,6 +34,12 @@ import osint  # noqa: E402
 STATE_DIR = os.path.join(BASE, "state")
 STATE = os.path.join(STATE_DIR, "posted.jsonl")
 KEEP_DAYS = int(os.environ.get("KEEP_DAYS", "5"))
+# 2026-11-29 점검: 게시 기록 파일은 **21일** 남긴다(메모리는 5일 그대로).
+# 왜: feedback.py 는 21일 창으로 👎 를 모으는데, load_state 가 5일 지난 날짜 폴더를
+# 지워 버려서 👎 가 온 뒤에 원문(제목·출처)을 되짚을 수 없었다 — 이번 점검에서
+# 👎 45건 중 26건이 제목 없이 '(미연결)' 로 나온 이유다. 메모리 창을 늘리면
+# 중복 판정이 과해지므로(8일 전 기사가 dup 로 막힘) 파일만 따로 남긴다.
+STATE_KEEP_DAYS = int(os.environ.get("STATE_KEEP_DAYS", "21"))
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 SHARDS = max(1, int(os.environ.get("SHARDS", "2")))
 
@@ -105,8 +111,9 @@ def load_state(con):
     cutoff = (osint.now_utc() - dt.timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d %H:%M UTC")
     keep = [d for d in rows if (d.get("a") or "") >= cutoff]
     # 오래된 날짜 폴더는 통째로 지운다 (파일 경로에 날짜가 있다)
+    # 삭제 기준은 메모리 창(KEEP_DAYS)이 아니라 파일 보존 창(STATE_KEEP_DAYS)이다.
     if os.path.isdir(POSTS_DIR):
-        cday = cutoff[:10]
+        cday = (osint.now_utc() - dt.timedelta(days=STATE_KEEP_DAYS)).strftime("%Y-%m-%d")
         for d in sorted(os.listdir(POSTS_DIR)):
             if d < cday and os.path.isdir(os.path.join(POSTS_DIR, d)):
                 for fn in os.listdir(os.path.join(POSTS_DIR, d)):
