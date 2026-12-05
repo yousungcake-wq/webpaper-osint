@@ -1201,10 +1201,13 @@ def audit(con):
     # 실제 유입량은 회차 로그의 합으로 센다 — 없으면 그 항목을 아예 쓰지 않는다.
     if cruns:
         got = sum(d.get("n", 0) for d in cruns)
-        okn = sum(1 for d in cruns if d.get("ok"))
+        errs = sum(d.get("e", 0) for d in cruns)
+        fails = sum(1 for d in cruns if d.get("e"))
         lines.append(f"수집 {got}건(24h·{len(cruns)}회) / 보도 {last7p}건 ({win}일 창). "
                      f"누적 {total}건·게시 {posted}건.")
-        lines.append(f"최근 24시간 수집 성공률: {okn}/{len(cruns)}회")
+        # 회차를 성공/실패로만 나누면 101개 중 2개가 403 이어도 '실패'가 된다.
+        # 오류 건수로 센다 — 실패한 소스가 진짜 죽었는지는 위의 생존 확인이 답한다.
+        lines.append(f"최근 24시간 소스 오류 {errs}건 (오류 발생 회차 {fails}/{len(cruns)})")
     else:
         lines.append(f"보도 {last7p}건 ({win}일 창). 누적 {total}건·게시 {posted}건.")
         lines.append("수집 성공률: 회차 로그 없음(도입 전)")
