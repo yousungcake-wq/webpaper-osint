@@ -399,12 +399,20 @@ def cycle():
     else:
         print("이번 회차 게시 없음")
     # 이번 회차에 무엇이 걸렸는지 한 줄로 남긴다(Actions 로그에서 게이트가 도는지 보이게).
+    # 2026-12-06: note 목록을 손으로 베껴 쓰다 보니 'taste' 가 빠져 있었고, 회차가 끝나면
+    # con 이 :memory: 라 주간 점검에서 '무엇이 막혔는지' 사후 집계가 아예 불가능했다.
     gs = con.execute("""SELECT note, COUNT(*) FROM items
-        WHERE note LIKE 'form%' OR note IN ('dup','digest','opinion','sport','life','promo',
-              'stockpick','ngpolitics','ceremony','pipeline','hedged',
-              'africa_non_conflict','africa_feed_non_conflict','expired','noise')
-        GROUP BY 1 ORDER BY 2 DESC LIMIT 8""").fetchall()
-    print("  gate: " + (" ".join(f"{n}={c}" for n, c in gs) if gs else "없음"))
+        WHERE note IS NOT NULL GROUP BY 1 ORDER BY 2 DESC""").fetchall()
+    print("  gate: " + (" ".join(f"{n}={c}" for n, c in gs[:10]) if gs else "없음"))
+    with contextlib.suppress(Exception):
+        with open(os.path.join(STATE_DIR, "gate.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"a": osint.now_utc().strftime("%Y-%m-%d %H:%M UTC"),
+                                "by": {n: c for n, c in gs}}, ensure_ascii=False) + "\n")
+        gl = os.path.join(STATE_DIR, "gate.jsonl")
+        lines = open(gl, encoding="utf-8").read().splitlines()
+        if len(lines) > 1500:
+            with open(gl, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines[-1500:]) + "\n")
     print(f"  이력 {n_state}건 · 분류 {n_beat} · {time.time() - t0:.0f}s")
     return got
 

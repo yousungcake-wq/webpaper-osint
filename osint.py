@@ -20,6 +20,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))   # 저장소 어디에 있든
 DB = f"{BASE}/osint.db"
 CONF = f"{BASE}/config.json"
 NEWSDIR = BASE
+COLLECT_LOG = f"{BASE}/state/collect.jsonl"   # 회차별 수집 결과 (runs 테이블은 메모리라 사라진다)
 sys.path.insert(0, NEWSDIR)
 import news_fetch as nf  # noqa: E402
 import filters as flt  # noqa: E402
@@ -336,6 +337,19 @@ def collect(con, hours=8):
     con.execute("INSERT INTO runs(at,kind,ok,items,errors) VALUES(?,?,?,?,?)",
                 (now.strftime("%Y-%m-%d %H:%M UTC"), "collect",
                  0 if errors else 1, added, json.dumps(errors, ensure_ascii=False)))
+    # runs 는 :memory: DB 라 회차가 끝나면 사라진다. 주간 점검의 '수집 성공률'이
+    # 3주 연속 0/0 으로 찍힌 원인이다(2026-12-06). 회차당 한 줄만 파일로 남긴다.
+    with contextlib.suppress(OSError):
+        os.makedirs(os.path.dirname(COLLECT_LOG), exist_ok=True)
+        with open(COLLECT_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"a": now.strftime("%Y-%m-%d %H:%M UTC"),
+                                "ok": 0 if errors else 1, "n": added,
+                                "e": len(errors)}, ensure_ascii=False) + "\n")
+        with contextlib.suppress(OSError):
+            lines = open(COLLECT_LOG, encoding="utf-8").read().splitlines()
+            if len(lines) > 1000:
+                with open(COLLECT_LOG, "w", encoding="utf-8") as f:
+                    f.write("\n".join(lines[-1000:]) + "\n")
     meta_set(con, "last_collect", now.strftime("%Y-%m-%d %H:%M UTC"))
     con.commit()
     return added, errors
@@ -1104,6 +1118,22 @@ def tick(con, cfg, force=False):
 
 
 # ── 주간 점검 ─────────────────────────────────────────────────────────
+def collect_runs(since=None):
+    """state/collect.jsonl 에서 회차 기록을 읽는다. since(datetime) 이후만."""
+    out = []
+    if not os.path.exists(COLLECT_LOG):
+        return out
+    floor = since.strftime("%Y-%m-%d %H:%M UTC") if since else ""
+    for line in open(COLLECT_LOG, encoding="utf-8"):
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        if d.get("a", "") >= floor:
+            out.append(d)
+    return out
+
+
 def audit(con):
     cfg = conf()
     now = now_utc()
@@ -1122,6 +1152,8 @@ def audit(con):
         WHERE posted_at IS NOT NULL AND note IS NULL AND posted_at>?
         GROUP BY d ORDER BY d DESC LIMIT 7""", (week_ago,)).fetchall()
     runs = con.execute("SELECT at, ok, items, errors FROM runs WHERE kind='collect' ORDER BY id DESC LIMIT 40").fetchall()
+    # 파일에 남은 회차 기록(최근 24시간)을 우선 쓴다. 없으면(로그 도입 전) 0/0 대신 생략.
+    cruns = collect_runs(now - dt.timedelta(days=1))
     # 소스 생존 확인 (지금 직접)
     sources = nf.load_sources(f"{NEWSDIR}/sources.txt")
     dead, stale = [], []
@@ -1165,8 +1197,18 @@ def audit(con):
     # 2026-11-29: 이 숫자는 DB(=load_state 기억 창)에서 센다. 창이 7일보다 짧으면
     # '7일'이라고 쓰지 않는다 — 3주째 '892건'이 실제 파일 1,073건과 어긋난 원인이다.
     win = min(7, int(os.environ.get("KEEP_DAYS", "5")))
-    lines.append(f"수집 {last7}건 / 보도 {last7p}건 ({win}일 창). 누적 {total}건·게시 {posted}건.")
-    lines.append(f"최근 수집 성공률: {sum(1 for r in runs if r[1])}/{len(runs)}회")
+    # '수집 N건'은 DB 기준 = 게시된 것만 남으므로 보도 건수와 같아진다(늘 같다).
+    # 실제 유입량은 회차 로그의 합으로 센다 — 없으면 그 항목을 아예 쓰지 않는다.
+    if cruns:
+        got = sum(d.get("n", 0) for d in cruns)
+        okn = sum(1 for d in cruns if d.get("ok"))
+        lines.append(f"수집 {got}건(24h·{len(cruns)}회) / 보도 {last7p}건 ({win}일 창). "
+                     f"누적 {total}건·게시 {posted}건.")
+        lines.append(f"최근 24시간 수집 성공률: {okn}/{len(cruns)}회")
+    else:
+        lines.append(f"보도 {last7p}건 ({win}일 창). 누적 {total}건·게시 {posted}건.")
+        lines.append("수집 성공률: 회차 로그 없음(도입 전)")
+
     lines.append("")
     lines.append("<b>소스 상태</b>")
     lines.append(f"정상 {len(sources)-len(dead)-len(stale)-len(flaky)} / 정체 {len(stale)} / "

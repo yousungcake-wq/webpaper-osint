@@ -98,3 +98,4 @@ politics|Latin America Reports|https://latinamericareports.com/feed/
 politics|Buenos Aires Times|https://www.batimes.com.ar/feed
 tech|GeekNews|https://news.hada.io/rss/news
 conflict|Latin American Post|https://latinamericanpost.com/feed/
+politics|Global Voices LatAm|https://globalvoices.org/-/world/latin-america/feed/
