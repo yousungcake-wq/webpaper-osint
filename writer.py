@@ -293,6 +293,9 @@ ENDINGS = [
     (r"([가-힣]{1,5})전했다(?=[\s.]|$)", r"\1전했어요"),
     (r"([가-힣]{1,5})말했다(?=[\s.]|$)", r"\1말했어요"),
     (r"([가-힣]{1,5})강조했다(?=[\s.]|$)", r"\1강조했어요"),
+    # 2026-12-13: '…밝혔음.' 처럼 명사형 어미로 끝나는 문장이 섞였다(#5577).
+    # 해요체 요약에서 '…음.' 은 항상 누출이므로 종결형으로 되돌린다.
+    (r"(밝혔|전했|말했|강조했|했|됐)음(?=[\s.]|$)", r"\1어요"),
 ]
 
 
@@ -368,8 +371,39 @@ def drop_repeats(s: str, thresh=0.55) -> str:
     return " ".join(keep)
 
 
+# 2026-12-13 주간 점검: 요약에 **번역이 안 된 영문 문장**이 그대로 섞여 나갔다.
+# 7일 게시 1,161건 중 5건(#5447 'Pompeo backs war in Iran…', #6024 'More than
+# 100,000 South Sudanese…', #5662 전부 영문). 원인은 og:description 이 영어일 때
+# translate() 가 원문을 그대로 돌려주는 폴백 — 그 문장이 리드로 붙는다.
+_LATINW = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
+# 문장 경계. 단 'U.S.' 처럼 한 글자 약어 뒤의 마침표는 경계가 아니다.
+_SENT_END = re.compile(r"(?<![A-Z])(?<=[.!?])\s+")
+
+
+def strip_untranslated(s: str, min_words: int = 5) -> str:
+    """한국어 요약에 섞인 영문-only 문장·앞머리를 덜어낸다. 한국어가 없으면 원문 유지."""
+    if not s or not re.search(r"[가-힣]", s):
+        return s                      # 통째로 영문이면 여기서 고칠 수 없다
+    keep = []
+    for sent in _SENT_END.split(s.strip()):
+        if not sent.strip():
+            continue
+        ko = re.search(r"[가-힣]", sent)
+        if not ko:
+            if len(_LATINW.findall(sent)) >= min_words:
+                continue              # 번역 안 된 문장 → 버린다
+            keep.append(sent)
+            continue
+        head = sent[:ko.start()]
+        if len(_LATINW.findall(head)) >= min_words:
+            sent = sent[ko.start():]  # 영어 리드가 한국어 문장 앞에 붙은 경우
+        keep.append(sent.strip())
+    out = " ".join(k for k in keep if k).strip()
+    return out or s
+
+
 def korean_smooth(s: str) -> str:
-    s = re.sub(r"\s+", " ", s).strip()
+    s = strip_untranslated(re.sub(r"\s+", " ", s).strip())
     s = re.sub(r"^(그런데|또한|그러나),?\s*", "", s)
     s = s.replace(" .", ".").replace(" ,", ",")
     s = drop_repeats(s)

@@ -41,7 +41,7 @@ google|GN Business|https://news.google.com/rss/headlines/section/topic/BUSINESS?
 google|GN World|https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en
 google|GN Tech|https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en
 google|GN Reuters|https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en
-google|GN Bloomberg|https://news.google.com/rss/search?q=site:bloomberg.com+when:1d&hl=en-US&gl=US&ceid=US:en
+economy|BBC Business|https://feeds.bbci.co.uk/news/business/rss.xml
 google|GN Markets|https://news.google.com/rss/search?q=%22stock+market%22+OR+bonds+OR+yields+when:1d&hl=en-US&gl=US&ceid=US:en
 google|GN Central Banks|https://news.google.com/rss/search?q=%22central+bank%22+OR+%22interest+rates%22+OR+Fed+when:1d&hl=en-US&gl=US&ceid=US:en
 google|GN Trade|https://news.google.com/rss/search?q=tariffs+OR+%22trade+war%22+OR+WTO+when:1d&hl=en-US&gl=US&ceid=US:en
@@ -99,3 +99,4 @@ politics|Buenos Aires Times|https://www.batimes.com.ar/feed
 tech|GeekNews|https://news.hada.io/rss/news
 conflict|Latin American Post|https://latinamericanpost.com/feed/
 politics|Global Voices LatAm|https://globalvoices.org/-/world/latin-america/feed/
+politics|BA Herald|https://buenosairesherald.com/feed
