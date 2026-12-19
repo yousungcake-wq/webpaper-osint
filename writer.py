@@ -402,6 +402,40 @@ def strip_untranslated(s: str, min_words: int = 5) -> str:
     return out or s
 
 
+# 조사 앞 영문 약어 — 받침 유무(True = 받침 있음).
+# 2026-12-20 품질 표본: 7일 게시 1,161건에서 'AI' 뒤 조사가 AI을 16·AI이 10·AI은 3·AI과 2
+# (36건 중 31건 오류). 모델이 영문 약어 뒤 조사를 무작위로 붙인다. 'AI' 는 에이아이(받침 없음)
+# 이므로 AI를/AI가/AI는/AI와 가 맞다. 아래 목록만 고친다 — 모르는 약어는 건드리지 않는다.
+ACRONYMS = {
+    "AI": False, "EU": False, "NATO": False, "NASA": False, "WTO": False, "WHO": False,
+    "UNESCO": False, "TSMC": False, "FIFA": False, "GDP": False, "GPT": False,
+    "CEO": False, "CFO": False, "ETF": False, "IPO": False, "ICC": False,
+    "IAEA": False, "GPS": False, "SNS": False, "BBC": False, "CNN": False,
+    "UN": True, "US": True, "IMF": True, "OPEC": True, "ASEAN": True, "INTERPOL": True,
+}
+_ACR = re.compile(r"(?<![A-Za-z0-9가-힣])(" + "|".join(ACRONYMS) + r")(을|를|이|가|은|는|와|과)(?![가-힣A-Za-z])")
+_PART_FIX = {"을": "을", "를": "를", "이": "이", "가": "가", "은": "은", "는": "는",
+             "와": "와", "과": "과"}
+
+
+def fix_particles(s: str) -> str:
+    def rep(m):
+        tok, p = m.group(1), m.group(2)
+        jong = ACRONYMS.get(tok)
+        if jong is None:
+            return m.group(0)
+        if p in ("을", "를"):
+            want = "을" if jong else "를"
+        elif p in ("이", "가"):
+            want = "이" if jong else "가"
+        elif p in ("은", "는"):
+            want = "은" if jong else "는"
+        else:
+            want = "과" if jong else "와"
+        return tok + want
+    return _ACR.sub(rep, s)
+
+
 def korean_smooth(s: str) -> str:
     s = strip_untranslated(re.sub(r"\s+", " ", s).strip())
     s = re.sub(r"^(그런데|또한|그러나),?\s*", "", s)
@@ -410,6 +444,7 @@ def korean_smooth(s: str) -> str:
     s = to_haeyo(s)
     for a, b in GLOSSARY:
         s = s.replace(a, b)
+    s = fix_particles(s)
     return s
 
 

@@ -100,3 +100,5 @@ tech|GeekNews|https://news.hada.io/rss/news
 conflict|Latin American Post|https://latinamericanpost.com/feed/
 politics|Global Voices LatAm|https://globalvoices.org/-/world/latin-america/feed/
 politics|BA Herald|https://buenosairesherald.com/feed
+politics|Colombia Reports|https://colombiareports.com/feed/
+politics|El Pais EN|https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada

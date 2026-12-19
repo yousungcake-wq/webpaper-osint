@@ -361,6 +361,29 @@ def commit_state():
         print("git error:", e)
 
 
+def log_gate(con):
+    """이번 회차에 무엇이 걸렸는지 한 줄로 남긴다(Actions 로그 + state/gate.jsonl).
+
+    2026-12-06: note 목록을 손으로 베껴 쓰다 보니 'taste' 가 빠져 있었다.
+    2026-12-20: 이 기록이 commit_state() **뒤에** 있어서 게시가 없던 회차의 줄은
+    잡이 끝나며 그대로 버려졌다. 파일 마지막 줄이 12-06 04:50 에 멈춰 있었고
+    주간 점검의 'taste 로 막힌 건수' 를 git 에서 셀 수 없었다 → 호출을 앞으로 옮겼다.
+    """
+    gs = con.execute("""SELECT note, COUNT(*) FROM items
+        WHERE note IS NOT NULL GROUP BY 1 ORDER BY 2 DESC""").fetchall()
+    print("  gate: " + (" ".join(f"{n}={c}" for n, c in gs[:10]) if gs else "없음"))
+    with contextlib.suppress(Exception):
+        with open(os.path.join(STATE_DIR, "gate.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"a": osint.now_utc().strftime("%Y-%m-%d %H:%M UTC"),
+                                "by": {n: c for n, c in gs}}, ensure_ascii=False) + "\n")
+        gl = os.path.join(STATE_DIR, "gate.jsonl")
+        lines = open(gl, encoding="utf-8").read().splitlines()
+        if len(lines) > 1500:
+            with open(gl, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines[-1500:]) + "\n")
+    return gs
+
+
 def cycle():
     """한 회차: 복원 → 수집 → 분류 → 선택 → 요약 → 게시 → 상태 저장."""
     t0 = time.time()
@@ -390,6 +413,7 @@ def cycle():
     got = osint.llm_publish(con, cfg)
     if not DRY:
         save_forms(con)              # pick 안에서 단건 분류한 것까지 저장
+    log_gate(con)                    # 커밋보다 먼저 — 그래야 이 줄이 state 커밋에 실린다
     if got and not DRY:
         append_state(got, con, got.get("id"))
         commit_state()
@@ -398,21 +422,6 @@ def cycle():
         print(f"[DRY RUN] 게시 예정: {got.get('title', '')[:70]}")
     else:
         print("이번 회차 게시 없음")
-    # 이번 회차에 무엇이 걸렸는지 한 줄로 남긴다(Actions 로그에서 게이트가 도는지 보이게).
-    # 2026-12-06: note 목록을 손으로 베껴 쓰다 보니 'taste' 가 빠져 있었고, 회차가 끝나면
-    # con 이 :memory: 라 주간 점검에서 '무엇이 막혔는지' 사후 집계가 아예 불가능했다.
-    gs = con.execute("""SELECT note, COUNT(*) FROM items
-        WHERE note IS NOT NULL GROUP BY 1 ORDER BY 2 DESC""").fetchall()
-    print("  gate: " + (" ".join(f"{n}={c}" for n, c in gs[:10]) if gs else "없음"))
-    with contextlib.suppress(Exception):
-        with open(os.path.join(STATE_DIR, "gate.jsonl"), "a", encoding="utf-8") as f:
-            f.write(json.dumps({"a": osint.now_utc().strftime("%Y-%m-%d %H:%M UTC"),
-                                "by": {n: c for n, c in gs}}, ensure_ascii=False) + "\n")
-        gl = os.path.join(STATE_DIR, "gate.jsonl")
-        lines = open(gl, encoding="utf-8").read().splitlines()
-        if len(lines) > 1500:
-            with open(gl, "w", encoding="utf-8") as f:
-                f.write("\n".join(lines[-1500:]) + "\n")
     print(f"  이력 {n_state}건 · 분류 {n_beat} · {time.time() - t0:.0f}s")
     return got
 
