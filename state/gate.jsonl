@@ -4,3 +4,4 @@
 {"a": "2026-12-19 23:45 UTC", "by": {"expired": 3, "dup": 3, "africa_non_conflict": 2, "life": 1}}
 {"a": "2026-12-19 23:55 UTC", "by": {"expired": 7, "dup": 7, "africa_non_conflict": 4, "no_direct_url": 2, "no_body": 1, "life": 1}}
 {"a": "2026-12-20 00:21 UTC", "by": {}}
+{"a": "2026-12-20 00:40 UTC", "by": {"expired": 3, "africa_non_conflict": 2, "life": 1, "form:STUDY": 1, "dup": 1, "ceremony": 1}}
