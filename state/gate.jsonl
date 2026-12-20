@@ -42,3 +42,4 @@
 {"a": "2026-12-20 06:35 UTC", "by": {"dup": 2, "expired": 1, "digest": 1}}
 {"a": "2026-12-20 06:45 UTC", "by": {"dup": 8, "digest": 5, "expired": 3, "opinion": 1}}
 {"a": "2026-12-20 06:50 UTC", "by": {"dup": 11, "expired": 6, "africa_non_conflict": 6}}
+{"a": "2026-12-20 06:56 UTC", "by": {"dup": 11, "digest": 10, "expired": 4, "sport": 1, "opinion": 1}}
