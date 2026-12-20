@@ -38,3 +38,4 @@
 {"a": "2026-12-20 06:10 UTC", "by": {}}
 {"a": "2026-12-20 06:15 UTC", "by": {"expired": 1}}
 {"a": "2026-12-20 06:25 UTC", "by": {"dup": 9, "digest": 8, "expired": 5, "no_direct_url": 2, "opinion": 1}}
+{"a": "2026-12-20 06:30 UTC", "by": {"dup": 5, "africa_non_conflict": 4, "expired": 1}}
