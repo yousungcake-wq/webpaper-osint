@@ -7,3 +7,4 @@
 {"a": "2026-12-20 00:40 UTC", "by": {"expired": 3, "africa_non_conflict": 2, "life": 1, "form:STUDY": 1, "dup": 1, "ceremony": 1}}
 {"a": "2026-12-20 00:50 UTC", "by": {"life": 1, "form:STUDY": 1, "expired": 1}}
 {"a": "2026-12-20 01:00 UTC", "by": {"dup": 15, "africa_non_conflict": 9, "expired": 6, "no_direct_url": 2, "life": 2, "form:STUDY": 1, "digest": 1, "ceremony": 1}}
+{"a": "2026-12-20 01:05 UTC", "by": {"dup": 8, "expired": 7, "digest": 3, "no_direct_url": 2, "africa_non_conflict": 2, "life": 1}}
