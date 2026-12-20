@@ -77,3 +77,4 @@
 {"a": "2026-12-20 10:50 UTC", "by": {"expired": 1}}
 {"a": "2026-12-20 10:55 UTC", "by": {"no_direct_url": 1, "dup": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-20 11:05 UTC", "by": {"dup": 27, "digest": 7, "africa_non_conflict": 6, "no_direct_url": 3, "no_body": 2, "video": 1, "sport": 1, "expired": 1}}
+{"a": "2026-12-20 11:15 UTC", "by": {"dup": 8, "no_direct_url": 1, "africa_non_conflict": 1}}
