@@ -50,3 +50,4 @@
 {"a": "2026-12-20 07:25 UTC", "by": {"dup": 6, "digest": 4, "expired": 3, "opinion": 1}}
 {"a": "2026-12-20 07:30 UTC", "by": {"dup": 21, "expired": 9, "africa_non_conflict": 7, "no_direct_url": 1}}
 {"a": "2026-12-20 07:35 UTC", "by": {"no_body": 1, "expired": 1, "digest": 1}}
+{"a": "2026-12-20 07:45 UTC", "by": {"no_body": 1, "expired": 1, "digest": 1, "africa_non_conflict": 1}}
