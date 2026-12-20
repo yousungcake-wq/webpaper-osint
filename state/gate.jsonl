@@ -37,3 +37,4 @@
 {"a": "2026-12-20 05:55 UTC", "by": {"digest": 2}}
 {"a": "2026-12-20 06:10 UTC", "by": {}}
 {"a": "2026-12-20 06:15 UTC", "by": {"expired": 1}}
+{"a": "2026-12-20 06:25 UTC", "by": {"dup": 9, "digest": 8, "expired": 5, "no_direct_url": 2, "opinion": 1}}
