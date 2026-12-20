@@ -104,3 +104,4 @@
 {"a": "2026-12-20 15:20 UTC", "by": {"dup": 6, "africa_non_conflict": 5, "expired": 3, "promo": 1}}
 {"a": "2026-12-20 15:31 UTC", "by": {"promo": 1, "dup": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-20 15:41 UTC", "by": {"dup": 5, "expired": 3, "africa_non_conflict": 2, "promo": 1}}
+{"a": "2026-12-20 15:46 UTC", "by": {"africa_non_conflict": 6, "dup": 2, "no_direct_url": 1, "expired": 1, "digest": 1, "africa_feed_non_conflict": 1}}
