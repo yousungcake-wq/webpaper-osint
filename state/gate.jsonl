@@ -230,3 +230,4 @@
 {"a": "2026-12-21 07:50 UTC", "by": {}}
 {"a": "2026-12-21 07:55 UTC", "by": {"africa_non_conflict": 11, "dup": 5, "form:MARKET(rule)": 2, "digest": 2}}
 {"a": "2026-12-21 08:50 UTC", "by": {"dup": 3, "africa_non_conflict": 3, "digest": 1}}
+{"a": "2026-12-21 08:55 UTC", "by": {"africa_non_conflict": 14, "dup": 12, "expired": 2, "opinion": 1, "ngpolitics": 1, "form:MARKET(rule)": 1, "digest": 1}}
