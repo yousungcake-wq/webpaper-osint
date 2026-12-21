@@ -241,3 +241,4 @@
 {"a": "2026-12-21 10:15 UTC", "by": {"africa_non_conflict": 6, "dup": 5, "ngpolitics": 1, "expired": 1}}
 {"a": "2026-12-21 10:20 UTC", "by": {"africa_non_conflict": 5, "dup": 4, "expired": 2, "pipeline": 1, "no_body": 1, "digest": 1}}
 {"a": "2026-12-21 10:31 UTC", "by": {"africa_non_conflict": 8, "dup": 7, "expired": 3, "digest": 2, "pipeline": 1, "no_direct_url": 1, "form:LIFE": 1}}
+{"a": "2026-12-21 10:35 UTC", "by": {"africa_non_conflict": 2}}
