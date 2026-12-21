@@ -312,3 +312,4 @@
 {"a": "2026-12-21 20:25 UTC", "by": {"dup": 3, "digest": 3, "opinion": 2, "expired": 2}}
 {"a": "2026-12-21 20:36 UTC", "by": {"dup": 7, "digest": 4, "expired": 3, "africa_non_conflict": 3, "opinion": 2}}
 {"a": "2026-12-21 20:45 UTC", "by": {"dup": 6, "digest": 4, "africa_non_conflict": 3, "opinion": 2, "expired": 2, "africa_feed_non_conflict": 1}}
+{"a": "2026-12-21 20:50 UTC", "by": {"dup": 7, "expired": 3, "africa_non_conflict": 3, "digest": 2, "no_direct_url": 1, "life": 1}}
