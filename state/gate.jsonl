@@ -328,3 +328,4 @@
 {"a": "2026-12-21 22:55 UTC", "by": {"dup": 3, "form:MARKET": 1, "expired": 1}}
 {"a": "2026-12-21 23:06 UTC", "by": {"dup": 6, "opinion": 1, "life": 1, "expired": 1, "digest": 1}}
 {"a": "2026-12-21 23:15 UTC", "by": {"sport": 1, "form:MARKET": 1}}
+{"a": "2026-12-21 23:25 UTC", "by": {"dup": 6, "digest": 4, "expired": 2, "sport": 1, "opinion": 1, "life": 1, "form:MARKET": 1}}
