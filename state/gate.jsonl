@@ -288,3 +288,4 @@
 {"a": "2026-12-21 17:16 UTC", "by": {"dup": 2, "expired": 1, "digest": 1}}
 {"a": "2026-12-21 17:21 UTC", "by": {"africa_non_conflict": 6, "dup": 5, "no_direct_url": 1, "life": 1, "expired": 1, "digest": 1}}
 {"a": "2026-12-21 17:25 UTC", "by": {"life": 1, "expired": 1, "dup": 1}}
+{"a": "2026-12-21 17:31 UTC", "by": {"no_direct_url": 1, "life": 1, "dup": 1}}
