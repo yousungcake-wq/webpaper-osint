@@ -494,3 +494,4 @@
 {"a": "2026-12-22 21:31 UTC", "by": {"dup": 26, "africa_non_conflict": 8, "expired": 6, "no_direct_url": 2, "ngpolitics": 1, "form:MARKET(rule)": 1}}
 {"a": "2026-12-22 21:50 UTC", "by": {"dup": 2, "form:FORECAST": 1}}
 {"a": "2026-12-22 22:01 UTC", "by": {"dup": 4, "africa_non_conflict": 3, "ngpolitics": 1, "form:MARKET": 1, "form:FORECAST": 1}}
+{"a": "2026-12-22 22:10 UTC", "by": {"dup": 8, "expired": 2, "africa_non_conflict": 2, "ngpolitics": 1, "form:MARKET": 1}}
