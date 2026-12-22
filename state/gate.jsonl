@@ -432,3 +432,4 @@
 {"a": "2026-12-22 14:02 UTC", "by": {"dup": 1, "digest": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-22 14:06 UTC", "by": {"dup": 1}}
 {"a": "2026-12-22 14:12 UTC", "by": {}}
+{"a": "2026-12-22 14:20 UTC", "by": {"dup": 12, "africa_non_conflict": 3, "no_direct_url": 2, "form:MARKET(rule)": 1, "expired": 1, "digest": 1}}
