@@ -532,3 +532,4 @@
 {"a": "2026-12-23 04:20 UTC", "by": {"dup": 21, "expired": 7, "no_direct_url": 1, "digest": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-23 04:35 UTC", "by": {"dup": 6, "expired": 3, "opinion": 1, "digest": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-23 04:40 UTC", "by": {"dup": 23, "expired": 6, "africa_non_conflict": 2, "form:MARKET(rule)": 1}}
+{"a": "2026-12-23 04:50 UTC", "by": {"dup": 8, "expired": 5, "form:MARKET(rule)": 1, "africa_non_conflict": 1}}
