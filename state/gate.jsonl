@@ -638,3 +638,4 @@
 {"a": "2026-12-23 21:31 UTC", "by": {}}
 {"a": "2026-12-23 21:45 UTC", "by": {"dup": 6, "africa_non_conflict": 3, "expired": 2, "life": 1, "digest": 1}}
 {"a": "2026-12-23 21:55 UTC", "by": {"dup": 8, "africa_non_conflict": 5, "digest": 4, "life": 3, "expired": 2, "africa_feed_non_conflict": 2, "ngpolitics": 1}}
+{"a": "2026-12-23 22:01 UTC", "by": {"africa_non_conflict": 2, "no_direct_url": 1}}
