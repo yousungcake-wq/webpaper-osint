@@ -509,3 +509,4 @@
 {"a": "2026-12-23 00:55 UTC", "by": {"dup": 4, "no_direct_url": 1, "digest": 1}}
 {"a": "2026-12-23 01:05 UTC", "by": {"dup": 8, "expired": 2, "digest": 2}}
 {"a": "2026-12-23 01:16 UTC", "by": {"dup": 7, "expired": 3, "digest": 2}}
+{"a": "2026-12-23 01:25 UTC", "by": {}}
