@@ -529,3 +529,4 @@
 {"a": "2026-12-23 04:01 UTC", "by": {"dup": 15, "expired": 8, "africa_non_conflict": 2, "digest": 1}}
 {"a": "2026-12-23 04:05 UTC", "by": {"dup": 4, "expired": 3, "digest": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-23 04:10 UTC", "by": {"dup": 19, "expired": 7, "africa_non_conflict": 1}}
+{"a": "2026-12-23 04:20 UTC", "by": {"dup": 21, "expired": 7, "no_direct_url": 1, "digest": 1, "africa_non_conflict": 1}}
