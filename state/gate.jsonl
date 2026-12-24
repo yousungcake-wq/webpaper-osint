@@ -769,3 +769,4 @@
 {"a": "2026-12-24 16:21 UTC", "by": {"dup": 17, "expired": 10, "africa_non_conflict": 6, "nonnews": 3, "no_direct_url": 1, "form:FORECAST": 1, "digest": 1, "ceremony": 1}}
 {"a": "2026-12-24 16:25 UTC", "by": {"dup": 4, "expired": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-24 16:31 UTC", "by": {"dup": 10, "expired": 9, "africa_non_conflict": 5, "no_direct_url": 1, "form:FORECAST": 1}}
+{"a": "2026-12-24 16:40 UTC", "by": {"dup": 15, "expired": 9, "africa_non_conflict": 6, "nonnews": 1, "no_direct_url": 1, "no_body": 1, "form:MARKET(rule)": 1, "form:FORECAST": 1, "ceremony": 1}}
