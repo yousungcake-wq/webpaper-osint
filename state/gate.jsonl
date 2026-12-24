@@ -785,3 +785,4 @@
 {"a": "2026-12-24 18:40 UTC", "by": {"dup": 9, "africa_non_conflict": 2, "form:FORECAST": 1, "expired": 1}}
 {"a": "2026-12-24 18:45 UTC", "by": {"dup": 12, "opinion": 1, "life": 1, "expired": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-24 18:50 UTC", "by": {"dup": 8, "africa_non_conflict": 5, "form:FORECAST": 1, "expired": 1}}
+{"a": "2026-12-24 18:55 UTC", "by": {"dup": 12, "opinion": 2, "expired": 2, "africa_non_conflict": 2, "no_direct_url": 1, "life": 1, "form:MARKET(rule)": 1}}
