@@ -814,3 +814,4 @@
 {"a": "2026-12-24 22:25 UTC", "by": {"dup": 5, "expired": 2, "ngpolitics": 1}}
 {"a": "2026-12-24 22:35 UTC", "by": {"dup": 7, "expired": 4, "ngpolitics": 1, "life": 1}}
 {"a": "2026-12-24 22:55 UTC", "by": {"dup": 5, "expired": 3, "ngpolitics": 1, "form:MARKET(rule)": 1, "form:FORECAST": 1}}
+{"a": "2026-12-24 23:25 UTC", "by": {"dup": 10, "expired": 5, "no_direct_url": 2, "ngpolitics": 1, "form:LIFE": 1}}
