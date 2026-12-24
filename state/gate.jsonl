@@ -700,3 +700,4 @@
 {"a": "2026-12-24 05:55 UTC", "by": {"dup": 5, "expired": 4, "africa_non_conflict": 3, "no_direct_url": 1}}
 {"a": "2026-12-24 06:22 UTC", "by": {"africa_non_conflict": 1}}
 {"a": "2026-12-24 06:41 UTC", "by": {"dup": 2}}
+{"a": "2026-12-24 06:50 UTC", "by": {"dup": 7, "africa_non_conflict": 4, "digest": 1}}
