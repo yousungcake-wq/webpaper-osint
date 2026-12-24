@@ -686,3 +686,4 @@
 {"a": "2026-12-24 04:10 UTC", "by": {"dup": 25, "expired": 10, "no_direct_url": 4, "africa_non_conflict": 2, "opinion": 1}}
 {"a": "2026-12-24 04:27 UTC", "by": {"expired": 9, "dup": 8, "opinion": 1, "no_direct_url": 1, "life": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-24 04:31 UTC", "by": {}}
+{"a": "2026-12-24 04:35 UTC", "by": {"expired": 21, "dup": 15, "digest": 2, "africa_non_conflict": 2, "sport": 1, "opinion": 1, "no_direct_url": 1, "life": 1}}
