@@ -680,3 +680,4 @@
 {"a": "2026-12-24 03:20 UTC", "by": {"dup": 8, "expired": 2, "opinion": 1, "no_direct_url": 1, "form:PROMO": 1, "form:MARKET(rule)": 1, "digest": 1}}
 {"a": "2026-12-24 03:25 UTC", "by": {"expired": 14, "dup": 11, "digest": 3, "opinion": 1, "no_direct_url": 1, "no_body": 1, "life": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-24 03:31 UTC", "by": {"expired": 3, "dup": 3}}
+{"a": "2026-12-24 03:35 UTC", "by": {"expired": 18, "dup": 16, "digest": 3, "africa_non_conflict": 3, "opinion": 1, "no_direct_url": 1, "no_body": 1, "life": 1}}
