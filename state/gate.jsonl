@@ -760,3 +760,4 @@
 {"a": "2026-12-24 14:35 UTC", "by": {"dup": 5, "africa_non_conflict": 3, "opinion": 1, "nonnews": 1, "no_direct_url": 1, "form:LIFE": 1, "expired": 1, "digest": 1}}
 {"a": "2026-12-24 15:22 UTC", "by": {"dup": 4, "expired": 2, "nonnews": 1, "form:FORECAST": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-24 15:30 UTC", "by": {"dup": 1}}
+{"a": "2026-12-24 15:36 UTC", "by": {"expired": 2, "dup": 2, "digest": 1}}
