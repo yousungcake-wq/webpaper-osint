@@ -954,3 +954,4 @@
 {"a": "2026-12-25 18:55 UTC", "by": {"expired": 4, "dup": 4, "ngpolitics": 1, "digest": 1}}
 {"a": "2026-12-25 19:01 UTC", "by": {"dup": 35, "expired": 10, "life": 2, "form:REPORT": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 19:11 UTC", "by": {"dup": 35, "expired": 5, "africa_non_conflict": 3, "life": 2, "no_direct_url": 1}}
+{"a": "2026-12-25 19:16 UTC", "by": {"dup": 9, "expired": 5, "no_direct_url": 2, "opinion": 1, "ngpolitics": 1, "digest": 1}}
