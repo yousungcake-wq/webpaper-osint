@@ -931,3 +931,4 @@
 {"a": "2026-12-25 15:46 UTC", "by": {"dup": 2, "ngpolitics": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 15:55 UTC", "by": {"dup": 5, "expired": 3, "digest": 3, "ngpolitics": 1}}
 {"a": "2026-12-25 16:01 UTC", "by": {"dup": 37, "expired": 8, "life": 2, "africa_non_conflict": 2, "opinion": 1, "nonnews": 1, "no_body": 1}}
+{"a": "2026-12-25 16:05 UTC", "by": {"dup": 7, "ngpolitics": 1, "expired": 1, "digest": 1}}
