@@ -936,3 +936,4 @@
 {"a": "2026-12-25 16:15 UTC", "by": {"dup": 24, "digest": 4, "expired": 3, "no_direct_url": 2, "nonnews": 1, "ngpolitics": 1, "life": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 16:21 UTC", "by": {"dup": 46, "expired": 13, "africa_non_conflict": 6, "life": 3, "opinion": 1, "nonnews": 1, "no_direct_url": 1, "no_body": 1}}
 {"a": "2026-12-25 16:25 UTC", "by": {"dup": 22, "expired": 3, "digest": 3, "no_direct_url": 2, "ngpolitics": 1, "life": 1, "africa_non_conflict": 1}}
+{"a": "2026-12-25 16:35 UTC", "by": {"dup": 41, "expired": 9, "life": 8, "digest": 6, "africa_non_conflict": 3, "no_direct_url": 2, "sport": 1, "nonnews": 1, "ngpolitics": 1}}
