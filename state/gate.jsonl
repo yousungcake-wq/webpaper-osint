@@ -843,3 +843,4 @@
 {"a": "2026-12-25 03:55 UTC", "by": {}}
 {"a": "2026-12-25 04:05 UTC", "by": {"dup": 13, "expired": 11, "stale_page": 1, "no_direct_url": 1, "form:PROMO": 1, "digest": 1, "africa_non_conflict": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-25 04:17 UTC", "by": {"dup": 12, "expired": 3, "no_direct_url": 2, "digest": 1, "africa_feed_non_conflict": 1}}
+{"a": "2026-12-25 04:25 UTC", "by": {"dup": 5, "no_direct_url": 2, "expired": 2, "digest": 1}}
