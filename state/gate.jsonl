@@ -855,3 +855,4 @@
 {"a": "2026-12-25 06:11 UTC", "by": {"dup": 5, "life": 1, "expired": 1, "digest": 1}}
 {"a": "2026-12-25 06:20 UTC", "by": {"dup": 4, "life": 2, "expired": 1, "digest": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 06:25 UTC", "by": {"dup": 16, "expired": 2, "africa_non_conflict": 2, "promo": 1, "no_direct_url": 1, "digest": 1}}
+{"a": "2026-12-25 06:35 UTC", "by": {"dup": 7, "expired": 3, "africa_non_conflict": 3, "life": 2, "no_direct_url": 1, "digest": 1, "africa_feed_non_conflict": 1}}
