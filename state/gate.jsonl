@@ -830,3 +830,4 @@
 {"a": "2026-12-25 01:45 UTC", "by": {"dup": 11, "expired": 7, "digest": 3, "no_direct_url": 2, "life": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 02:15 UTC", "by": {"expired": 5, "dup": 1, "digest": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 02:40 UTC", "by": {"expired": 3, "africa_non_conflict": 3, "life": 1, "dup": 1}}
+{"a": "2026-12-25 02:46 UTC", "by": {"expired": 13, "dup": 10, "digest": 2, "life": 1, "form:FORECAST": 1, "africa_non_conflict": 1}}
