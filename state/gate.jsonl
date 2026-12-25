@@ -838,3 +838,4 @@
 {"a": "2026-12-25 03:25 UTC", "by": {"dup": 6, "expired": 3, "digest": 2, "africa_non_conflict": 1}}
 {"a": "2026-12-25 03:31 UTC", "by": {"dup": 12, "expired": 7, "africa_non_conflict": 6, "life": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-25 03:35 UTC", "by": {"dup": 19, "expired": 8, "no_direct_url": 2, "digest": 2, "africa_non_conflict": 2}}
+{"a": "2026-12-25 03:45 UTC", "by": {"expired": 1, "digest": 1}}
