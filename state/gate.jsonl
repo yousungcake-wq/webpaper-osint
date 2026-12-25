@@ -969,3 +969,4 @@
 {"a": "2026-12-25 20:47 UTC", "by": {"dup": 41, "expired": 19, "digest": 5, "opinion": 2, "no_direct_url": 2, "africa_non_conflict": 2, "life": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-25 20:55 UTC", "by": {"dup": 9, "expired": 6, "opinion": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-25 21:07 UTC", "by": {"dup": 49, "expired": 21, "digest": 6, "life": 3, "opinion": 2, "nonnews": 2, "no_direct_url": 2, "africa_non_conflict": 2, "africa_feed_non_conflict": 2}}
+{"a": "2026-12-25 21:11 UTC", "by": {"dup": 11, "expired": 3, "africa_non_conflict": 2}}
