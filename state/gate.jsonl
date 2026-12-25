@@ -928,3 +928,4 @@
 {"a": "2026-12-25 15:21 UTC", "by": {"dup": 14, "expired": 5, "africa_non_conflict": 3, "life": 2}}
 {"a": "2026-12-25 15:31 UTC", "by": {"dup": 5, "africa_non_conflict": 3, "expired": 2, "life": 1}}
 {"a": "2026-12-25 15:41 UTC", "by": {"dup": 17, "expired": 3, "life": 2, "africa_non_conflict": 2}}
+{"a": "2026-12-25 15:46 UTC", "by": {"dup": 2, "ngpolitics": 1, "africa_non_conflict": 1}}
