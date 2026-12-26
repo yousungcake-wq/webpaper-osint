@@ -1018,3 +1018,4 @@
 {"a": "2026-12-26 06:11 UTC", "by": {"dup": 17, "expired": 5, "africa_non_conflict": 4, "opinion": 1, "digest": 1}}
 {"a": "2026-12-26 06:15 UTC", "by": {"dup": 5, "digest": 1}}
 {"a": "2026-12-26 06:20 UTC", "by": {"dup": 17, "expired": 5, "africa_non_conflict": 3, "digest": 2, "opinion": 1, "no_body": 1}}
+{"a": "2026-12-26 06:30 UTC", "by": {}}
