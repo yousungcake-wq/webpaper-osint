@@ -255,7 +255,7 @@ def window(days, fb=None):
 
 
 # ── 진단: 기존 필터가 잡을 수 있었나 ──────────────────────────────────
-def diagnose(title, url):
+def diagnose(title, url, feed=None, region=None):
     import filters
     import osint
     hits = []
@@ -275,6 +275,11 @@ def diagnose(title, url):
     r = filters.is_digest(t, url or "")
     if r:
         hits.append(f"digest:{r}")
+    # 아프리카 게이트(2026-11-10 지시) — 2026-12-27: 👎 #5529 가 이 게이트의 구멍으로
+    # 빠져나갔다(제목의 'kills' 만 보고 교통사고를 분쟁으로 통과). 진단이 그걸 안 보여줬다.
+    if region == "AFRICA" or (feed or "") in osint.AFRICA_FEEDS:
+        if not osint.africa_ok(t):
+            hits.append("africa_non_conflict")
     if osint.junk_item(t, url or ""):
         hits.append("junk_item")
     return hits
@@ -292,7 +297,7 @@ def report(days):
     if dis:
         print("\n■ 👎 받은 기사")
         for d in sorted(dis, key=lambda x: x["d"] or "", reverse=True):
-            hits = diagnose(d.get("t"), d.get("u"))
+            hits = diagnose(d.get("t"), d.get("u"), d.get("f"), d.get("r"))
             print(f"  {d['m']} {d.get('d','')[5:16]} {'👎'*d['rx'][DISLIKE]} [{d.get('f','?')}/"
                   f"{d.get('b','?')}] {(d.get('t') or '')[:78]}")
             print(f"        필터: {', '.join(hits) if hits else '없음 ← 새 규칙 후보'}")

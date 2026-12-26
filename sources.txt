@@ -11,14 +11,13 @@ conflict|Breaking Defense|https://breakingdefense.com/feed/
 conflict|Defense News|https://www.defensenews.com/arc/outboundfeeds/rss/
 conflict|Al-Monitor|https://www.al-monitor.com/rss
 politics|Foreign Policy|https://foreignpolicy.com/feed/
-politics|Politico EU|https://www.politico.eu/feed/
+politics|EUobserver|https://euobserver.com/rss
 politics|Atlantic Council|https://www.atlanticcouncil.org/feed/
 politics|SCMP World|https://www.scmp.com/rss/91/feed
 politics|CNA World|https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
 politics|The Diplomat|https://thediplomat.com/feed/
 politics|Foreign Affairs|https://www.foreignaffairs.com/rss.xml
 politics|Le Monde EN|https://www.lemonde.fr/en/rss/une.xml
-politics|Politico Europe|https://www.politico.eu/feed/
 politics|France24|https://www.france24.com/en/rss
 economy|FT Home|https://www.ft.com/rss/home
 economy|Economist Finance|https://www.economist.com/finance-and-economics/rss.xml
@@ -102,3 +101,4 @@ politics|Global Voices LatAm|https://globalvoices.org/-/world/latin-america/feed
 politics|BA Herald|https://buenosairesherald.com/feed
 politics|Colombia Reports|https://colombiareports.com/feed/
 politics|El Pais EN|https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada
+politics|Tico Times|https://ticotimes.net/feed

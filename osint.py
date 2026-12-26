@@ -266,6 +266,26 @@ def score_item(it, cat, now):
     return round(pts, 1)
 
 
+# 2026-12-27 품질 표본: 구글뉴스 경유 기사의 출처가 출판사 이름이 아니라
+# ①원시 URL("https://deeparrival.com/") ②제네릭 문구("Latest news from Azerbaijan")
+# 로 찍혔다 — 7일 1,130건 중 7건(0.6%). rss <source> 태그에 그 사이트가 그렇게
+# 자기를 소개하기 때문이다. 그런 이름은 쓸 수 없으니 기사 주소의 도메인으로 바꾼다.
+_GENERIC_SRC = re.compile(r"(?i)^(latest news from\b|news$|home$|rss$|feed$)")
+
+def source_label(orig, feed, url=""):
+    """출처 표시명 정규화 — 쓸 수 없는 <source> 값이면 기사 도메인, 그것도 없으면 피드 이름."""
+    s = (orig or "").strip()
+    host = ""
+    try:
+        host = (urllib.parse.urlsplit(url).netloc or "").lower()
+        host = re.sub(r"^(www|amp|m)\.", "", host)
+    except Exception:
+        host = ""
+    if s and (s.startswith("http") or _GENERIC_SRC.match(s) or len(s) < 3):
+        return host or feed
+    return s or host or feed
+
+
 def collect(con, hours=8):
     sources = nf.load_sources(f"{NEWSDIR}/sources.txt")
     now = now_utc()
@@ -305,7 +325,7 @@ def collect(con, hours=8):
                 title = it["title"]
                 disp = name
                 if name.startswith("GN "):
-                    disp = it["orig_source"] or name
+                    disp = source_label(it["orig_source"], name, it["url"])
                     title = re.sub(r"\s+[-–|]\s+[^-–|]{2,45}$", "", title).strip()
                 if CONFLICT_WORDS.search(title):
                     cat = "conflict"
@@ -645,9 +665,30 @@ AFRICA_DIPLO = re.compile(
     r"border\w*|refugee\w*|expel\w*|expulsion\w*|deport\w*)")
 
 
+# 2026-12-27 주간 점검 (👎 #5529): 「Planned Moses Bliss collaboration cut short as
+# crash kills nine Agape Band members」 — 탄자니아 가스펠 밴드 교통사고다. 제목에
+# 'kills' 하나 있다는 이유로 AFRICA_HARD 가 통과시켰고(게시 19.6점), 비트는 CONFLICT,
+# 지역은 GLOBAL 로 붙어 '아프리카는 분쟁만' 게이트를 그대로 빠져나갔다.
+# 이 게이트가 남기려는 것은 분쟁이지 도로 사고가 아니다 → 사고 어휘 + 무장 행위자
+# 부재면 비분쟁으로 본다. 무장 행위자가 함께 있으면(군용기 추락·교전 중 사고) 통과.
+ROAD_ACCIDENT = re.compile(
+    r"(?i)\b(road\s+(accident|crash)|traffic\s+(accident|crash)|auto\s+accident|"
+    r"(bus|truck|lorry|car|vehicle|minibus|matatu|boat|ferry)\s+"
+    r"(crash\w*|accident|overturn\w*|capsiz\w*|sink\w*)|"
+    r"crash(es)?\s+(kills?|killed|leaves?|injures?|claims?|victims?)|"
+    r"(kills?|killed|injures?|leaves?)\b.{0,40}\bcrash\b|"
+    r"collision\s+(kills?|killed)|overturns?\b)")
+AFRICA_ARMED = re.compile(
+    r"(?i)\b(gunmen|militants?|insurgents?|troops?|soldiers?|army|airstrikes?|air strike|"
+    r"rebels?|junta|ceasefire|shelling|ambush\w*|boko haram|al-?shabaab|rsf|m23|"
+    r"jihad\w*|suicide bomb\w*|drone strike|offensive|frontline|fighters?|militia\w*)\b")
+
+
 def africa_ok(title):
     """아프리카 기사 중 남길 것인가 — 분쟁의 증거 또는 국제 외교 사안."""
     t = title or ""
+    if ROAD_ACCIDENT.search(t) and not AFRICA_ARMED.search(t):
+        return False
     return bool(AFRICA_HARD.search(t) or AFRICA_DIPLO.search(t))
 
 
@@ -1039,6 +1080,11 @@ def compose(c, con, cfg):
     # 그 문장이 그대로 채널에 나갔다 — 독자에게는 실패를 광고하는 글이다.
     # 대신 llm 프롬프트가 이 경우 'NONE' 만 내고, 그건 위 길이 검사에서 걸린다.
     if META_ADMIT.search(body):
+        return None
+    # 2026-12-27 품질 표본: 12-24 15:22 Anadolu Africa(#8696 앞) 요약이 통째로 영문이었다.
+    # 번역 폴백이 원문을 그대로 돌려준 경우 — writer.strip_untranslated 는 한국어가
+    # 하나도 없으면 손을 못 대고 그 문장을 살려 둔다. 채널에 영문 본문은 안 나간다.
+    if not re.search(r"[가-힣]", body):
         return None
 
     srcs = [(feed, url)] + related(con, title, url, feed)
