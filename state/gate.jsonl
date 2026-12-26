@@ -1043,3 +1043,4 @@
 {"a": "2026-12-26 09:35 UTC", "by": {"digest": 2, "opinion": 1, "no_direct_url": 1, "dup": 1}}
 {"a": "2026-12-26 09:40 UTC", "by": {"africa_non_conflict": 3, "dup": 2, "expired": 1}}
 {"a": "2026-12-26 09:45 UTC", "by": {"dup": 8, "opinion": 2, "digest": 2, "no_direct_url": 1, "expired": 1}}
+{"a": "2026-12-26 09:51 UTC", "by": {"dup": 10, "africa_non_conflict": 8, "expired": 3, "opinion": 2, "life": 1, "form:MARKET(rule)": 1}}
