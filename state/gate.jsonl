@@ -1058,3 +1058,4 @@
 {"a": "2026-12-26 11:50 UTC", "by": {"dup": 52, "africa_non_conflict": 14, "expired": 9, "no_direct_url": 3, "nonnews": 2, "digest": 2, "ceremony": 1}}
 {"a": "2026-12-26 11:56 UTC", "by": {"dup": 5, "digest": 3, "expired": 2, "no_direct_url": 1}}
 {"a": "2026-12-26 12:01 UTC", "by": {"dup": 2, "expired": 1}}
+{"a": "2026-12-26 12:05 UTC", "by": {"dup": 5, "digest": 4, "no_direct_url": 1}}
