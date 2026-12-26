@@ -77,8 +77,10 @@ urls = [l.split("|")[2] for l in src if l.strip()]
 check("소스수", len(src), 104)
 check("중복URL없음", len(urls), len(set(urls)))
 check("politico제거", "politico.eu/feed" in " ".join(urls), False)
-for name in ("EUobserver", "Tico Times"):
+for name in ("EUobserver", "Tico Times", "Balkan Insight"):
     check(f"소스:{name}", any(l.split("|")[1] == name for l in src if l.strip()), True)
+# HumAngle: 12-14 이후 새 글 0, 샌드박스·러너 양쪽 429 (교체 사이클 3회 중 2회 실패) → 교체
+check("HumAngle제거", any(l.split("|")[1] == "HumAngle" for l in src if l.strip()), False)
 
 if FAIL:
     print("FAIL")

@@ -56,7 +56,7 @@ google|GN Diplomacy|https://news.google.com/rss/search?q=%22foreign+minister%22+
 conflict|Radio Dabanga|https://www.dabangasudan.org/en/feed/rss
 conflict|AllAfrica|https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf
 conflict|Africa Report|https://www.theafricareport.com/feed/
-conflict|HumAngle|https://humanglemedia.com/feed/
+politics|Balkan Insight|https://balkaninsight.com/feed/
 conflict|Anadolu Africa|https://www.aa.com.tr/en/rss/default?cat=africa
 conflict|Premium Times|https://www.premiumtimesng.com/feed
 conflict|M&G Africa|https://mg.co.za/rss/
