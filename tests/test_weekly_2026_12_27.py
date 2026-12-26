@@ -60,6 +60,17 @@ EN_BODY = ('relentless fighting and increasingly deadly drone attacks in Sudan a
            'a deepening humanitarian crisis and severe economic hardship, Guterres said.')
 check("한글없음", bool(re.search(r"[가-힣]", EN_BODY)), False)
 
+# 3b) 글자 수 메모(프롬프트 누출) — 12-21 FT '(216자)', 12-22 Reuters '220자 이내.'
+import writer  # noqa: E402
+check("자수괄호", writer.strip_len_artifact(
+    "데이터센터가 건설 중이던 중 부분 붕괴 사고가 발생했어요. (216자)"),
+    "데이터센터가 건설 중이던 중 부분 붕괴 사고가 발생했어요.")
+check("자수이내", writer.strip_len_artifact(
+    "논란의 여지가 있는 제한을 도입했어요. 220자 이내."),
+    "논란의 여지가 있는 제한을 도입했어요.")
+check("본문중간은유지", writer.strip_len_artifact(
+    "공습을 단행했어요. 220자 이내의 문장이에요."), "공습을 단행했어요. 220자 이내의 문장이에요.")
+
 # 4) 소스 목록 — 죽은 중복 제거, 대체 추가
 src = open(os.path.join(BASE, "sources.txt"), encoding="utf-8").read().splitlines()
 urls = [l.split("|")[2] for l in src if l.strip()]

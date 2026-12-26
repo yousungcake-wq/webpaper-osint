@@ -436,8 +436,27 @@ def fix_particles(s: str) -> str:
     return _ACR.sub(rep, s)
 
 
+# 2026-12-27 품질 표본: 요약 끝에 프롬프트 문구가 그대로 새어 나온 2건 —
+#   FT(#12-21 07:17) '…일어났어요. (216자)'
+#   Reuters(#12-22 06:47) '…도입했어요. 220자 이내.'
+# 모델이 자기 글자 수를 세어 덧붙인 것이다. 뜻이 없으니 끝에서만 덜어낸다.
+_LEN_ARTIFACT = re.compile(
+    r"(?:\s*[(\[]?\s*\d{2,3}\s*자\s*[)\]]?|\s*\d{2,3}\s*자\s*이내에?요?)\s*[.。]?\s*$")
+
+def strip_len_artifact(s: str) -> str:
+    """끝에 붙은 '220자 이내'·'(216자)' 같은 글자 수 메모를 떼어낸다."""
+    out = (s or "").rstrip()
+    for _ in range(2):
+        n = _LEN_ARTIFACT.sub("", out).rstrip()
+        if n == out:
+            break
+        out = n
+    return out or s
+
+
 def korean_smooth(s: str) -> str:
     s = strip_untranslated(re.sub(r"\s+", " ", s).strip())
+    s = strip_len_artifact(s)
     s = re.sub(r"^(그런데|또한|그러나),?\s*", "", s)
     s = s.replace(" .", ".").replace(" ,", ",")
     s = drop_repeats(s)
