@@ -1063,3 +1063,4 @@
 {"a": "2026-12-26 12:15 UTC", "by": {"dup": 5, "digest": 3, "no_direct_url": 1, "expired": 1}}
 {"a": "2026-12-26 12:20 UTC", "by": {"dup": 6, "expired": 3, "africa_non_conflict": 2}}
 {"a": "2026-12-26 12:27 UTC", "by": {"dup": 10, "digest": 3, "no_direct_url": 2, "expired": 1}}
+{"a": "2026-12-26 12:31 UTC", "by": {"dup": 6, "africa_non_conflict": 3, "expired": 2}}
