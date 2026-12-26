@@ -1078,3 +1078,4 @@
 {"a": "2026-12-26 14:15 UTC", "by": {"dup": 19, "expired": 7, "digest": 3, "opinion": 1, "no_direct_url": 1, "africa_non_conflict": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-26 14:26 UTC", "by": {"dup": 18, "expired": 8, "no_direct_url": 3, "digest": 3, "africa_feed_non_conflict": 2, "opinion": 1, "life": 1}}
 {"a": "2026-12-26 14:31 UTC", "by": {"africa_non_conflict": 8, "expired": 6, "dup": 5}}
+{"a": "2026-12-26 14:35 UTC", "by": {"dup": 32, "expired": 7, "digest": 4, "no_direct_url": 3, "africa_feed_non_conflict": 3, "opinion": 1, "nonnews": 1, "life": 1, "africa_non_conflict": 1}}
