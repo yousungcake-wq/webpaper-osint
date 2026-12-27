@@ -1275,3 +1275,4 @@
 {"a": "2026-12-27 23:01 UTC", "by": {"dup": 7, "digest": 3, "no_direct_url": 2, "expired": 1, "africa_non_conflict": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-27 23:07 UTC", "by": {"dup": 45, "expired": 5, "no_direct_url": 4, "africa_non_conflict": 4, "opinion": 1}}
 {"a": "2026-12-27 23:10 UTC", "by": {"dup": 14, "expired": 6, "digest": 5, "no_direct_url": 3, "africa_non_conflict": 3, "no_body": 1, "ngpolitics": 1, "africa_feed_non_conflict": 1}}
+{"a": "2026-12-27 23:15 UTC", "by": {"dup": 44, "expired": 7, "africa_non_conflict": 4, "no_direct_url": 2, "study": 1, "opinion": 1}}
