@@ -1233,3 +1233,4 @@
 {"a": "2026-12-27 16:26 UTC", "by": {"dup": 6, "expired": 4, "africa_non_conflict": 3, "opinion": 1}}
 {"a": "2026-12-27 16:50 UTC", "by": {"expired": 1}}
 {"a": "2026-12-27 17:05 UTC", "by": {"dup": 5, "africa_non_conflict": 2}}
+{"a": "2026-12-27 17:20 UTC", "by": {"expired": 4, "dup": 4, "africa_feed_non_conflict": 2, "no_body": 1, "ngpolitics": 1, "africa_non_conflict": 1}}
