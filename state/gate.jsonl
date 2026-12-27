@@ -1237,3 +1237,4 @@
 {"a": "2026-12-27 17:31 UTC", "by": {"dup": 23, "expired": 12, "no_body": 2, "digest": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-27 17:36 UTC", "by": {"dup": 13, "africa_non_conflict": 5, "expired": 2}}
 {"a": "2026-12-27 17:45 UTC", "by": {"dup": 15, "africa_non_conflict": 5, "expired": 4, "no_direct_url": 3}}
+{"a": "2026-12-27 17:56 UTC", "by": {"dup": 8, "africa_non_conflict": 4, "no_direct_url": 3, "expired": 3}}
