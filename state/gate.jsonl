@@ -1222,3 +1222,4 @@
 {"a": "2026-12-27 14:50 UTC", "by": {"dup": 9, "expired": 1}}
 {"a": "2026-12-27 14:51 UTC", "by": {"dup": 3, "ngpolitics": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-27 15:01 UTC", "by": {"dup": 5, "no_direct_url": 1, "ngpolitics": 1, "expired": 1, "africa_non_conflict": 1}}
+{"a": "2026-12-27 15:21 UTC", "by": {"dup": 6, "expired": 2, "africa_non_conflict": 2, "no_direct_url": 1, "ngpolitics": 1, "form:MARKET": 1}}
