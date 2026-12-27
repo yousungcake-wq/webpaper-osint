@@ -1149,3 +1149,4 @@
 {"a": "2026-12-27 01:06 UTC", "by": {"dup": 23, "expired": 18, "africa_non_conflict": 8, "digest": 3, "opinion": 1, "ceremony": 1}}
 {"a": "2026-12-27 01:25 UTC", "by": {"dup": 16, "expired": 12, "africa_non_conflict": 6, "digest": 2, "opinion": 1, "ceremony": 1}}
 {"a": "2026-12-27 01:46 UTC", "by": {"expired": 1, "dup": 1, "africa_non_conflict": 1}}
+{"a": "2026-12-27 02:06 UTC", "by": {"dup": 30, "expired": 14, "africa_non_conflict": 6, "no_direct_url": 2, "digest": 2, "opinion": 1, "form:PROMO": 1, "ceremony": 1}}
