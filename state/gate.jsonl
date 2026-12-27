@@ -1155,3 +1155,4 @@
 {"a": "2026-12-27 03:15 UTC", "by": {"dup": 6, "expired": 4, "africa_non_conflict": 3, "opinion": 1}}
 {"a": "2026-12-27 03:25 UTC", "by": {"dup": 7, "africa_non_conflict": 5, "expired": 4, "opinion": 1, "no_direct_url": 1}}
 {"a": "2026-12-27 03:30 UTC", "by": {"expired": 6, "dup": 4, "africa_non_conflict": 1}}
+{"a": "2026-12-27 03:35 UTC", "by": {"dup": 8, "africa_non_conflict": 7, "expired": 5, "no_direct_url": 3, "form:MARKET(rule)": 1}}
