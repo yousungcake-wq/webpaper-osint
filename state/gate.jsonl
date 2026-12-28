@@ -1318,3 +1318,4 @@
 {"a": "2026-12-28 05:55 UTC", "by": {"dup": 16, "expired": 3, "africa_non_conflict": 3, "no_direct_url": 1, "ngpolitics": 1, "form:REPORT": 1, "form:MARKET": 1, "digest": 1}}
 {"a": "2026-12-28 06:05 UTC", "by": {"dup": 2, "form:MARKET": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-28 06:27 UTC", "by": {"form:MARKET": 1, "form:FORECAST": 1, "dup": 1}}
+{"a": "2026-12-28 06:37 UTC", "by": {"dup": 2}}
