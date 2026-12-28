@@ -1345,3 +1345,4 @@
 {"a": "2026-12-28 10:25 UTC", "by": {"dup": 2, "expired": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-28 10:30 UTC", "by": {"africa_non_conflict": 4, "form:MARKET(rule)": 2, "dup": 2, "no_body": 1, "digest": 1}}
 {"a": "2026-12-28 10:35 UTC", "by": {"dup": 2, "form:FORECAST": 1, "expired": 1, "africa_non_conflict": 1}}
+{"a": "2026-12-28 10:40 UTC", "by": {"dup": 4, "africa_non_conflict": 4, "stale_page": 1, "form:MARKET": 1, "form:FORECAST": 1, "digest": 1, "ceremony": 1}}
