@@ -1299,3 +1299,4 @@
 {"a": "2026-12-28 02:50 UTC", "by": {"expired": 2, "no_direct_url": 1}}
 {"a": "2026-12-28 03:01 UTC", "by": {"expired": 2, "no_direct_url": 1, "no_body": 1, "dup": 1}}
 {"a": "2026-12-28 03:05 UTC", "by": {"dup": 24, "expired": 5, "ngpolitics": 1, "form:MARKET(rule)": 1, "digest": 1, "africa_non_conflict": 1}}
+{"a": "2026-12-28 03:16 UTC", "by": {"dup": 4, "africa_non_conflict": 2, "ngpolitics": 1, "form:MARKET": 1, "expired": 1}}
