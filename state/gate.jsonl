@@ -1408,3 +1408,4 @@
 {"a": "2026-12-28 18:25 UTC", "by": {"dup": 9, "form:MARKET(rule)": 3, "expired": 3, "africa_non_conflict": 3, "no_direct_url": 1}}
 {"a": "2026-12-28 18:31 UTC", "by": {"dup": 20, "expired": 5, "no_direct_url": 3, "digest": 2, "form:MARKET(rule)": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-28 18:35 UTC", "by": {"dup": 29, "expired": 7, "no_direct_url": 4, "form:MARKET(rule)": 4, "africa_non_conflict": 4, "noise": 1, "no_body": 1}}
+{"a": "2026-12-28 18:40 UTC", "by": {"dup": 14, "expired": 3, "no_direct_url": 2, "nonnews": 1, "digest": 1, "africa_non_conflict": 1}}
