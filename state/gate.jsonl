@@ -1310,3 +1310,4 @@
 {"a": "2026-12-28 04:56 UTC", "by": {"dup": 5, "expired": 2, "ngpolitics": 1, "form:MARKET": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-28 05:01 UTC", "by": {"africa_non_conflict": 5, "dup": 2, "expired": 1}}
 {"a": "2026-12-28 05:05 UTC", "by": {"dup": 12, "expired": 3, "africa_non_conflict": 2, "no_direct_url": 1, "no_body": 1, "ngpolitics": 1, "form:MARKET": 1}}
+{"a": "2026-12-28 05:10 UTC", "by": {"dup": 4, "africa_non_conflict": 3, "no_direct_url": 1, "expired": 1, "digest": 1}}
