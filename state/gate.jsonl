@@ -1458,3 +1458,4 @@
 {"a": "2026-12-29 01:20 UTC", "by": {"dup": 4, "africa_non_conflict": 3, "no_direct_url": 1, "life": 1, "expired": 1}}
 {"a": "2026-12-29 01:26 UTC", "by": {"dup": 25, "expired": 14, "africa_non_conflict": 6, "no_direct_url": 3, "opinion": 2, "no_body": 2, "life": 1, "form:MARKET": 1}}
 {"a": "2026-12-29 01:36 UTC", "by": {"dup": 24, "expired": 17, "africa_non_conflict": 7, "opinion": 3, "no_direct_url": 3, "no_body": 2, "stale_page": 1, "life": 1}}
+{"a": "2026-12-29 01:46 UTC", "by": {"dup": 23, "expired": 16, "africa_non_conflict": 7, "opinion": 3, "no_direct_url": 3, "no_body": 2, "stale_page": 1, "life": 1}}
