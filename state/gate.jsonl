@@ -1,4 +1,3 @@
-{"a": "2026-12-20 04:40 UTC", "by": {"dup": 6, "africa_non_conflict": 5, "expired": 3, "no_direct_url": 1, "form:MARKET(rule)": 1, "ceremony": 1}}
 {"a": "2026-12-20 04:45 UTC", "by": {"dup": 8, "expired": 6, "digest": 4, "opinion": 2, "no_direct_url": 1}}
 {"a": "2026-12-20 04:50 UTC", "by": {"dup": 6, "africa_non_conflict": 6, "expired": 5, "form:MARKET(rule)": 1}}
 {"a": "2026-12-20 05:01 UTC", "by": {"africa_non_conflict": 5, "dup": 4, "expired": 3, "noise": 1, "no_direct_url": 1, "form:MARKET(rule)": 1}}
@@ -1498,3 +1497,4 @@
 {"a": "2026-12-29 09:30 UTC", "by": {"dup": 2, "africa_non_conflict": 2, "africa_feed_non_conflict": 2}}
 {"a": "2026-12-29 09:40 UTC", "by": {"dup": 6, "no_direct_url": 3, "africa_feed_non_conflict": 2, "africa_non_conflict": 1}}
 {"a": "2026-12-29 09:45 UTC", "by": {"dup": 7, "promo": 1, "no_direct_url": 1, "form:MARKET(rule)": 1, "form:LIFE": 1}}
+{"a": "2026-12-29 09:55 UTC", "by": {"dup": 3, "promo": 1, "no_direct_url": 1, "form:MARKET(rule)": 1}}
