@@ -1,4 +1,3 @@
-{"a": "2026-12-20 13:35 UTC", "by": {"dup": 4, "africa_non_conflict": 4, "no_direct_url": 1, "expired": 1}}
 {"a": "2026-12-20 13:47 UTC", "by": {"africa_non_conflict": 3, "dup": 2, "expired": 1}}
 {"a": "2026-12-20 14:21 UTC", "by": {}}
 {"a": "2026-12-20 14:26 UTC", "by": {"africa_non_conflict": 6, "no_direct_url": 1, "life": 1, "expired": 1, "dup": 1}}
@@ -1498,3 +1497,4 @@
 {"a": "2026-12-29 18:41 UTC", "by": {"dup": 7, "africa_non_conflict": 3, "no_direct_url": 2, "expired": 2, "form:MARKET": 1, "digest": 1}}
 {"a": "2026-12-29 18:45 UTC", "by": {"dup": 7, "no_direct_url": 1, "no_body": 1, "life": 1, "expired": 1}}
 {"a": "2026-12-29 18:50 UTC", "by": {"dup": 9, "africa_non_conflict": 3, "no_direct_url": 1, "ngpolitics": 1, "form:MARKET": 1, "expired": 1, "digest": 1}}
+{"a": "2026-12-29 18:55 UTC", "by": {"dup": 9, "expired": 2, "africa_non_conflict": 2, "no_direct_url": 1, "life": 1}}
