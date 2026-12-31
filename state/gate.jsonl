@@ -1,4 +1,3 @@
-{"a": "2026-12-22 01:21 UTC", "by": {"dup": 5, "no_direct_url": 1, "life": 1, "expired": 1, "africa_non_conflict": 1}}
 {"a": "2026-12-22 01:31 UTC", "by": {"dup": 19, "expired": 3, "africa_non_conflict": 3, "no_direct_url": 2, "promo": 1, "life": 1, "form:MARKET(rule)": 1, "digest": 1}}
 {"a": "2026-12-22 01:35 UTC", "by": {"life": 1, "expired": 1, "dup": 1}}
 {"a": "2026-12-22 01:51 UTC", "by": {"life": 1, "dup": 1}}
@@ -1498,3 +1497,4 @@
 {"a": "2026-12-31 02:55 UTC", "by": {"dup": 13, "expired": 6, "form:MARKET(rule)": 3, "opinion": 1, "no_direct_url": 1, "no_body": 1, "digest": 1, "africa_non_conflict": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-31 03:05 UTC", "by": {"dup": 11, "form:MARKET(rule)": 3, "expired": 3, "africa_non_conflict": 3, "no_direct_url": 1, "no_body": 1, "digest": 1, "africa_feed_non_conflict": 1}}
 {"a": "2026-12-31 03:11 UTC", "by": {"dup": 3, "expired": 2, "digest": 1}}
+{"a": "2026-12-31 03:16 UTC", "by": {"expired": 3, "form:MARKET(rule)": 2, "dup": 2, "africa_non_conflict": 2}}
